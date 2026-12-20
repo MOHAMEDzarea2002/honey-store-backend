@@ -28,13 +28,13 @@ app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'Something went wrong!' });
 });
-// Start the server
+// Start the server (skipped on Vercel, where the app is exported as a handler)
 const PORT = process.env.PORT || 8080;
 
-
+if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
-
+}
 
 module.exports = app;
