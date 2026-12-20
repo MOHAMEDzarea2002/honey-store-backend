@@ -22,7 +22,7 @@
   "devDependencies": {
     "nodemon": "^3.1.14"
   },
-  "engines": {
-    "node": "22.x"
+  "overrides": {
+    "jose": "4.15.9"
   }
 }
