@@ -3,18 +3,9 @@ let handler;
 try {
   handler = require('../server');
 } catch (err) {
+  console.error('Server initialization failed');
   handler = (req, res) => {
-    res.status(500).json({
-      error: 'Server init failed',
-      message: String(err && err.message),
-      stack: String(err && err.stack).split('\n').slice(0, 5),
-      hasEnv: {
-        projectId: Boolean(process.env.FIREBASE_PROJECT_ID),
-        clientEmail: Boolean(process.env.FIREBASE_CLIENT_EMAIL),
-        privateKey: Boolean(process.env.FIREBASE_PRIVATE_KEY),
-        privateKeyLen: (process.env.FIREBASE_PRIVATE_KEY || '').length,
-      },
-    });
+    res.status(500).json({ error: 'Internal server error' });
   };
 }
 module.exports = handler;
