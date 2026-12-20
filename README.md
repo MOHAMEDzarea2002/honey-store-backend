@@ -14,6 +14,8 @@ REST API for the Honey Store e-commerce app. Node.js + Express + Firebase Firest
 
 ## Local development
 
+Node.js 22 (the Vercel runtime is pinned to 22.x).
+
 ```bash
 npm install
 npm run dev
