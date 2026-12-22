@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const sendTelegram = async (orderData, orderId) => {
+const sendTelegram = async (orderData, orderId, orderNumber) => {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
@@ -33,7 +33,9 @@ products += `\n💵 *إجمالي الطلب: ${total.toFixed(2)} جنيه*`;
 
 ${products}
 
-🆔 رقم الطلب :
+🆔 رقم الطلب : #${orderNumber}
+
+🔗 معرّف الطلب :
 ${orderId}
 `;
 
