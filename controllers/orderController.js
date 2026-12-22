@@ -9,17 +9,19 @@ const createOrder = async (req, res) => {
 
     const docRef = await orderService.createOrder(orderData);
 
-    await sendTelegram(orderData, docRef.id);
+    // the telegram message must not fail an order that is already saved
+    sendTelegram(orderData, docRef.id).catch((error) => console.log(error));
 
     res.status(201).json({
       success: true,
       message: 'Order Created Successfully',
       id: docRef.id,
+      orderNumber: docRef.orderNumber,
     });
   } catch (error) {
     console.log(error);
 
-    res.status(500).json({
+    res.status(error.status || 500).json({
       success: false,
       message: error.message,
     });
